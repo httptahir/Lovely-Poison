@@ -1,5 +1,3 @@
-import { app } from "./src/app.js";
-
 export default function handler(req, res) {
-  return app(req, res);
+  res.status(200).json({ ok: true });
 }
