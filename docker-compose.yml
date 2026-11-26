@@ -1,0 +1,33 @@
+# docker compose up --build   →  http://localhost:4000
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lovely
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: lovely
+    volumes: [dbdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U lovely"], interval: 5s, retries: 10 }
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["4000:4000"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://lovely:${DB_PASSWORD}@db:5432/lovely
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET (48+ random chars)}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4000}
+      CLIENT_ORIGIN: ${PUBLIC_URL:-http://localhost:4000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-0}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:?set admin email}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:?set admin password}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes: [uploads:/app/api/uploads]
+volumes: { dbdata: {}, uploads: {} }

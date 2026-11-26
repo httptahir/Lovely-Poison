@@ -1,0 +1,36 @@
+{
+  "name": "lovely-poison-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "migrate": "node src/migrate.js",
+    "create-admin": "node src/create-admin.js",
+    "test-mail": "node scripts/test-mail.js",
+    "reset-2fa": "node src/reset-2fa.js",
+    "backup": "node scripts/backup.js",
+    "test": "node --test test/api.test.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "@supabase/supabase-js": "^2.45.0",
+    "bcryptjs": "^2.4.3",
+    "compression": "^1.8.2",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.5.0",
+    "pg": "^8.12.0",
+    "zod": "^4.6.7"
+  }
+}

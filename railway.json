@@ -1,0 +1,10 @@
+﻿{
+  "$schema": "https://railway.app/railway.schema.json",
+  "build": {
+    "buildCommand": "npm install && npm --prefix api install && npm --prefix web install && npm --prefix web run build"
+  },
+  "deploy": {
+    "startCommand": "npm --prefix api start",
+    "restartPolicyType": "ON_FAILURE"
+  }
+}
