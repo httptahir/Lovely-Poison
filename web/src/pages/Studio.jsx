@@ -219,7 +219,7 @@ export default function Studio() {
 
             <div className="two-fields">
               <label>Recipient name
-                <input value={card.recipientName} maxLength={80} required placeholder="Tahir" onChange={(e) => set({ recipientName: e.target.value })} />
+                <input value={card.recipientName} maxLength={80} required placeholder="Maha" onChange={(e) => set({ recipientName: e.target.value })} />
               </label>
               <label>Your name
                 <input value={card.senderName} maxLength={80} required placeholder="" onChange={(e) => set({ senderName: e.target.value })} />
