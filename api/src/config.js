@@ -1,4 +1,8 @@
 import "dotenv/config";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const env = process.env;
 const isProd = env.NODE_ENV === "production";
@@ -11,10 +15,7 @@ function required(name) {
 }
 
 // Development convenience: no .env needed. A random JWT secret is created once and kept in api/.data/.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { randomBytes } from "node:crypto";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+
 export const DATA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../.data");
 
 function devSecret() {
@@ -40,11 +41,11 @@ if (isProd) {
     throw new Error("SEED_ADMIN_PASSWORD is too weak for production (12+ characters, not a common password).");
   }
   if (/^(admin@lovelypoison\.local)$/i.test(env.SEED_ADMIN_EMAIL || "")) throw new Error("Set SEED_ADMIN_EMAIL to your real owner email in production.");
-  if (!/^https:\/\//i.test(env.PUBLIC_URL || "")) console.warn("⚠ PUBLIC_URL should start with https:// in production (cookies and installs need HTTPS).");
-  if (env.TRUST_PROXY !== "true") console.warn("⚠ TRUST_PROXY is not 'true'. Behind Render/Cloudflare/Nginx set TRUST_PROXY=true or every visitor looks like the same IP.");
+  if (!/^https:\/\//i.test(env.PUBLIC_URL || "")) console.warn("âš  PUBLIC_URL should start with https:// in production (cookies and installs need HTTPS).");
+  if (env.TRUST_PROXY !== "true") console.warn("âš  TRUST_PROXY is not 'true'. Behind Render/Cloudflare/Nginx set TRUST_PROXY=true or every visitor looks like the same IP.");
 }
 
-// No (or placeholder) DATABASE_URL in development → built-in local database (PGlite), zero setup.
+// No (or placeholder) DATABASE_URL in development â†’ built-in local database (PGlite), zero setup.
 const rawDb = (env.DATABASE_URL || "").trim();
 const placeholder = /YOUR_PASSWORD|YOURPROJECT|PASTE_YOUR/i.test(rawDb);
 if (isProd && (!rawDb || placeholder)) throw new Error("DATABASE_URL is required in production.");
